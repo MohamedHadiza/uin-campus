@@ -6,6 +6,7 @@
 
 namespace uin {
 
+// Constructeur principal : toutes les vérifications sont ici.
 UE::UE(std::string code, std::string intitule, int credits, double coefficient)
     : code_{std::move(code)}, intitule_{std::move(intitule)}, credits_{credits},
       coefficient_{coefficient}
@@ -25,6 +26,12 @@ UE::UE(std::string code, std::string intitule, int credits, double coefficient)
         throw std::invalid_argument(
             std::format("UE {} : coefficient invalide ({})", code_, coefficient_));
     }
+}
+
+// Constructeur délégant : le coefficient est égal au nombre de crédits.
+UE::UE(std::string code, std::string intitule, int credits)
+    : UE(std::move(code), std::move(intitule), credits, static_cast<double>(credits))
+{
 }
 
 } // namespace uin
