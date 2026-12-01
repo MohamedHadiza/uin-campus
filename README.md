@@ -29,7 +29,7 @@ git clone https://github.com/MohamedHadiza/uin-campus.git
 cd uin-campus
 cmake --preset debug
 cmake --build --preset debug
-./build/debug/uin-campus
+./build/debug/app/uin-campus
 ```
 
 Deux configurations sont disponibles :
@@ -40,7 +40,7 @@ Deux configurations sont disponibles :
 ```bash
 cmake --preset release
 cmake --build --preset release
-./build/release/uin-campus
+./build/release/app/uin-campus
 ```
 
 ## Exemple d'exécution
@@ -96,4 +96,4 @@ La logique métier est regroupée dans la bibliothèque `uincampus_core` ; l'app
 
     cmake --preset debug
     cmake --build --preset debug
-    ./build/debug/uin-campus
+    ./build/debug/app/uin-campus
