@@ -28,9 +28,8 @@ class Enseignant : public Personne {
     [[nodiscard]] const std::string& specialite() const { return specialite_; }
 
     /// Nom précédé du titre (« Dr Ibrahim Garba »).
-    /// Attention : masque Personne::nomComplet() : appelée à travers un Personne&,
-    /// c'est la version sans titre qui s'exécute (voir chapitre 13).
-    [[nodiscard]] std::string nomComplet() const;
+    [[nodiscard]] std::string nomComplet() const override;
+    [[nodiscard]] std::string_view statut() const override { return "Enseignant"; }
 
     /// Ajoute une UE aux enseignements assurés (sans effet si elle y est déjà).
     /// @throws std::invalid_argument si le code est vide
