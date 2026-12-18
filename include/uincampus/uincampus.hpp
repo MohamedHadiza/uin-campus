@@ -11,6 +11,7 @@
 #include "uincampus/evaluation.hpp"
 #include "uincampus/note.hpp"
 #include "uincampus/personne.hpp"
+#include "uincampus/promotion.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
 #include "uincampus/ue.hpp"
