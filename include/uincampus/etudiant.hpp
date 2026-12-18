@@ -6,6 +6,8 @@
 #include "uincampus/ue.hpp"
 
 #include <initializer_list>
+#include "uincampus/matricule.hpp"
+
 #include <string>
 #include <vector>
 
@@ -13,7 +15,7 @@ namespace uin {
 
 /// Identité d'un étudiant (agrégat : à initialiser avec des initialiseurs désignés).
 struct Identite {
-    std::string matricule;
+    Matricule matricule;
     std::string nom;
     std::string prenom;
 };
