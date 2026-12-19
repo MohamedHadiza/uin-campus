@@ -45,9 +45,8 @@ bool Matricule::estValide(std::string_view texte)
 Matricule::Matricule(std::string texte) : texte_{std::move(texte)}
 {
     if (!estValide(texte_)) {
-        throw std::invalid_argument(
-            std::format("Matricule invalide : « {} » (format attendu {}-AAAA-NNN)",
-                        texte_, prefixe));
+        throw std::invalid_argument(std::format(
+            "Matricule invalide : « {} » (format attendu {}-AAAA-NNN)", texte_, prefixe));
     }
 }
 
@@ -81,6 +80,17 @@ Matricule Matricule::Generateur::suivant()
     }
     ++dernierNumero_;
     return Matricule{std::format("{}-{:04}-{:03}", prefixe, annee_, dernierNumero_)};
+}
+
+} // namespace uin
+
+#include <ostream>
+
+namespace uin {
+
+std::ostream& operator<<(std::ostream& flux, const Matricule& m)
+{
+    return flux << m.texte_;
 }
 
 } // namespace uin

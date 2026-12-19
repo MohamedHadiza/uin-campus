@@ -5,8 +5,8 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
 
-#include <initializer_list>
 #include "uincampus/matricule.hpp"
+#include <initializer_list>
 
 #include <string>
 #include <vector>
@@ -37,7 +37,7 @@ class Etudiant : public Personne {
     /// @throws std::invalid_argument si l'identité est invalide
     Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
 
-    [[nodiscard]] const std::string& matricule() const { return matricule_; }
+    [[nodiscard]] const std::string& matricule() const noexcept { return matricule_; }
     [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
     // nom(), prenom(), nomComplet() : hérités de Personne
 
@@ -48,6 +48,9 @@ class Etudiant : public Personne {
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
+    /// Résultat dont la note est la plus haute (le premier en cas d'égalité).
+    /// @pre aDesResultats()
+    [[nodiscard]] const ResultatUE& meilleurResultat() const;
 
     /// Moyenne pondérée par les coefficients des UE.
     /// @pre aDesResultats()
