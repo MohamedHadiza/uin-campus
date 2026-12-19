@@ -3,6 +3,7 @@
 #include "uincampus/regles.hpp"
 
 #include <compare>
+#include <expected>
 #include <format>
 #include <iosfwd>
 
@@ -14,6 +15,7 @@ class Note {
   public:
     /// @throws std::invalid_argument si la valeur est hors de [noteMin, noteMax]
     explicit Note(double valeur);
+    [[nodiscard]] static std::expected<Note, std::string> essayer(double valeur);
 
     /// @throws std::invalid_argument si le barème ou la note obtenue sont invalides
     [[nodiscard]] static Note depuisBareme(double valeur, double bareme);

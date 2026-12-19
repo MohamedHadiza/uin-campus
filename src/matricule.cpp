@@ -1,4 +1,5 @@
 #include "uincampus/matricule.hpp"
+#include "uincampus/erreurs.hpp"
 
 #include <cstddef>
 #include <format>

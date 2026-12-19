@@ -1,5 +1,6 @@
 #include "uincampus/note.hpp"
 
+#include <expected>
 #include <format>
 #include <stdexcept>
 
@@ -45,5 +46,18 @@ Note operator""_note(unsigned long long valeur)
 }
 
 } // namespace litteraux
+
+} // namespace uin
+
+namespace uin {
+
+std::expected<Note, std::string> Note::essayer(double valeur)
+{
+    try {
+        return Note{valeur};
+    } catch (const std::exception& e) {
+        return std::unexpected(std::string{e.what()});
+    }
+}
 
 } // namespace uin

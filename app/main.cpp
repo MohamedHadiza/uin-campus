@@ -1,5 +1,6 @@
 #include "uincampus/uincampus.hpp"
 
+#include <cstdlib>
 #include <format>
 #include <iostream>
 #include <memory>
@@ -15,7 +16,7 @@ namespace {
     const int choix =
         uin::lireEntier("  Mode d'évaluation (1 = Examen seul, 2 = CC + Examen) : ", 1, 2);
     if (choix == 2) {
-        const double poidsCC = uin::lireNote("  Note/poids CC (0.0 à 20.0) : ") / 20.0;
+        const double poidsCC = uin::lireNote("  Note/poids CC (0.0 à 20.0) : ").valeur() / 20.0;
         return std::make_shared<const uin::ControleContinuEtExamen>(poidsCC);
     }
     return std::make_shared<const uin::ExamenSeul>();
@@ -66,11 +67,9 @@ void afficherReleve(const uin::Etudiant& etudiant)
     std::println("Meilleur résultat : {} ({:.2f})", meilleur.ue->code(), meilleur.note);
 }
 
-} // namespace
-
-int main()
+int executerApplication()
 {
-    std::println("UIN-Campus – Semestre et UE partagées (Chapitre 14)");
+    std::println("UIN-Campus – Gestion des erreurs (Chapitre 15)");
 
     uin::Semestre semestre{uin::lireTexteNonVide("\nSemestre (ex. B2 Informatique S3) : ")};
     const int nbUE = uin::lireEntier("Nombre d'UE (1 à 30) : ", 1, 30);
@@ -78,6 +77,8 @@ int main()
     for (int i{1}; i <= nbUE; ++i) {
         try {
             semestre.ajouterUE(saisirUE(i));
+        } catch (const uin::ConflitDonnees& e) {
+            std::println(std::cerr, "{} — UE ignorée", e.what());
         } catch (const std::invalid_argument& e) {
             std::println(std::cerr, "{} — UE ignorée", e.what());
         }
@@ -114,5 +115,23 @@ int main()
         std::println("UE {} partagée par {} propriétaire(s)", ue->code(), ue.use_count());
     }
 
-    return 0;
+    return EXIT_SUCCESS;
+}
+
+} // namespace
+
+int main()
+{
+    try {
+        return executerApplication();
+    } catch (const uin::SaisieInterrompue& e) {
+        std::println(std::cerr, "\n{}", e.what());
+        return 2;
+    } catch (const uin::ErreurUIN& e) {
+        std::println(std::cerr, "Erreur : {}", e.what());
+        return EXIT_FAILURE;
+    } catch (const std::exception& e) {
+        std::println(std::cerr, "Erreur inattendue : {}", e.what());
+        return EXIT_FAILURE;
+    }
 }

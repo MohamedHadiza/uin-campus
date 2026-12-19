@@ -1,4 +1,5 @@
 #include "uincampus/promotion.hpp"
+#include "uincampus/erreurs.hpp"
 
 #include <algorithm>
 #include <format>

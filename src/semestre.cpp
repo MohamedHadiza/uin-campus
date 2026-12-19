@@ -1,4 +1,5 @@
 #include "uincampus/semestre.hpp"
+#include "uincampus/erreurs.hpp"
 
 #include <format>
 #include <stdexcept>
