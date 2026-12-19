@@ -127,11 +127,13 @@ int main(int argc, char* argv[])
         const int nbEtudiants = uin::lireEntier("\nNombre d'étudiants (1 à 100) : ", 1, 100);
         for (int i{1}; i <= nbEtudiants; ++i) {
             std::println("\nÉtudiant {}", i);
-            uin::Etudiant etudiant{{
-                .matricule = uin::lireTexteNonVide("  Matricule : "),
-                .nom = uin::lireTexteNonVide("  Nom : "),
-                .prenom = uin::lireTexteNonVide("  Prénom : "),
-            }};
+uin::Identite identite{
+    .matricule = uin::Matricule{uin::lireTexteNonVide("  Matricule : ")},
+    .nom = uin::lireTexteNonVide("  Nom : "),
+    .prenom = uin::lireTexteNonVide("  Prénom : "),
+};
+uin::Etudiant etudiant{std::move(identite)};
+            
             for (const uin::UE& ue : ues) {
                 const double note = uin::lireNote(std::format("  Note en {} : ", ue.code()));
                 etudiant.enregistrerResultat(ue, uin::Note{note}); // ue nommée : copiée
