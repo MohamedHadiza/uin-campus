@@ -1,3 +1,4 @@
+#include <memory>
 #pragma once
 
 #include "uincampus/note.hpp"
@@ -22,7 +23,7 @@ struct Identite {
 
 /// Note obtenue par un étudiant dans une UE.
 struct ResultatUE {
-    UE ue;
+    std::shared_ptr<const UE> ue;
     Note note;
 };
 
@@ -30,6 +31,7 @@ struct ResultatUE {
 /// Invariants : ceux de Personne ; matricule non vide ; au plus un résultat par code d'UE.
 class Etudiant : public Personne {
   public:
+    Etudiant(Matricule matricule, std::string nom, std::string prenom);
     /// @throws std::invalid_argument si le matricule, le nom ou le prénom est vide
     explicit Etudiant(Identite identite);
 
@@ -44,7 +46,10 @@ class Etudiant : public Personne {
     /// Enregistre la note obtenue dans une UE.
     /// Si l'UE figure déjà dans les résultats, sa note est remplacée.
     /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
-    void enregistrerResultat(UE ue, Note note);
+    /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
+    /// L'étudiant partage l'UE (paramètre puits).
+    /// @throws std::invalid_argument si ue est nul
+    void enregistrerResultat(std::shared_ptr<const UE> ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
