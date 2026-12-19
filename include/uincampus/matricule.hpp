@@ -40,6 +40,8 @@ class Matricule::Generateur {
     Generateur(int annee, int dernierNumero = 0);
 
     [[nodiscard]] Matricule suivant();
+    [[nodiscard]] int annee() const noexcept { return annee_; }
+    [[nodiscard]] int dernierNumero() const noexcept { return dernierNumero_; }
 
   private:
     int annee_;

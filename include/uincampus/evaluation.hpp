@@ -11,6 +11,18 @@
 
 namespace uin {
 
+enum class TypeEvaluation {
+    ExamenSeul,
+    ControleContinuEtExamen,
+    MoyenneDesDevoirs,
+};
+
+struct ParametresEvaluation {
+    TypeEvaluation type{TypeEvaluation::ExamenSeul};
+    double poidsControleContinu{0.4};
+    int nombreDevoirs{2};
+};
+
 /// Mode de calcul de la note finale d'une UE à partir des notes de ses épreuves.
 /// Idiome NVI : les fonctions publiques garantissent le contrat, les dérivées fournissent le
 /// calcul.
@@ -43,6 +55,9 @@ class ModeEvaluation {
 
     /// Libellé propre au mode. Appelée seulement avec un indice valide.
     [[nodiscard]] virtual std::string libelle(std::size_t indice) const = 0;
+
+  public:
+    [[nodiscard]] virtual ParametresEvaluation parametres() const = 0;
 };
 
 /// Une seule épreuve : l'examen final.
@@ -55,6 +70,10 @@ class ExamenSeul final : public ModeEvaluation {
   private:
     [[nodiscard]] double calculer(std::span<const Note> epreuves) const override;
     [[nodiscard]] std::string libelle(std::size_t indice) const override;
+    [[nodiscard]] ParametresEvaluation parametres() const override
+    {
+        return {.type = TypeEvaluation::ExamenSeul};
+    }
 };
 
 /// Contrôle continu et examen, pondérés.
@@ -76,6 +95,11 @@ class ControleContinuEtExamen final : public ModeEvaluation {
 
     static constexpr std::array<std::string_view, 2> libelles_{"Contrôle continu", "Examen"};
     double poidsControleContinu_;
+    [[nodiscard]] ParametresEvaluation parametres() const override
+    {
+        return {.type = TypeEvaluation::ControleContinuEtExamen,
+                .poidsControleContinu = poidsControleContinu_};
+    }
 };
 
 /// Moyenne arithmétique de plusieurs devoirs.
@@ -94,6 +118,13 @@ class MoyenneDesDevoirs final : public ModeEvaluation {
     [[nodiscard]] std::string libelle(std::size_t indice) const override;
 
     std::size_t nombreDevoirs_;
+    [[nodiscard]] ParametresEvaluation parametres() const override
+    {
+        return {.type = TypeEvaluation::MoyenneDesDevoirs,
+                .nombreDevoirs = static_cast<int>(nombreDevoirs_)};
+    }
 };
+
+[[nodiscard]] std::unique_ptr<ModeEvaluation> creerModeEvaluation(const ParametresEvaluation& p);
 
 } // namespace uin

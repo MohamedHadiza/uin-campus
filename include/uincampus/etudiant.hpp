@@ -1,16 +1,16 @@
-#include <memory>
 #pragma once
+
+#include <memory>
+#include <initializer_list>
+#include <string>
+#include <string_view>
+#include <vector>
 
 #include "uincampus/note.hpp"
 #include "uincampus/personne.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
-
 #include "uincampus/matricule.hpp"
-#include <initializer_list>
-
-#include <string>
-#include <vector>
 
 namespace uin {
 
@@ -41,12 +41,9 @@ class Etudiant : public Personne {
 
     [[nodiscard]] const std::string& matricule() const noexcept { return matricule_; }
     [[nodiscard]] std::string_view statut() const override { return "Étudiant"; }
-    // nom(), prenom(), nomComplet() : hérités de Personne
 
     /// Enregistre la note obtenue dans une UE.
     /// Si l'UE figure déjà dans les résultats, sa note est remplacée.
-    /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
-    /// Enregistre la note obtenue dans une UE (remplace la note si l'UE est déjà présente).
     /// L'étudiant partage l'UE (paramètre puits).
     /// @throws std::invalid_argument si ue est nul
     void enregistrerResultat(std::shared_ptr<const UE> ue, Note note);

@@ -9,6 +9,7 @@ add_library(uincampus_core
     saisie.cpp
     calculs.cpp
     note.cpp
+    persistence.cpp
     ue.cpp
     semestre.cpp
     etudiant.cpp
@@ -27,3 +28,5 @@ target_include_directories(uincampus_core
 
 target_compile_features(uincampus_core PUBLIC cxx_std_23)
 target_link_libraries(uincampus_core PRIVATE uincampus_options)
+
+target_link_libraries(uincampus_core PRIVATE nlohmann_json::nlohmann_json)

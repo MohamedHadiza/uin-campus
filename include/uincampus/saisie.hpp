@@ -2,10 +2,15 @@
 
 #include "uincampus/note.hpp"
 
+#if !defined(__clang__)
 #include <expected>
+#endif
 #include <optional>
 #include <string>
 #include <string_view>
+#if defined(__clang__)
+#include <variant>
+#endif
 
 namespace uin {
 
@@ -25,6 +30,10 @@ namespace uin {
 [[nodiscard]] std::optional<int> versEntier(std::string_view texte);
 
 /// Conversion d'un texte en réel (virgule acceptée) : la valeur, ou un message d'erreur.
+#if defined(__clang__)
+[[nodiscard]] std::variant<double, std::string> versReel(std::string_view texte);
+#else
 [[nodiscard]] std::expected<double, std::string> versReel(std::string_view texte);
+#endif
 
 } // namespace uin

@@ -3,9 +3,15 @@
 #include "uincampus/regles.hpp"
 
 #include <compare>
+#if !defined(__clang__)
 #include <expected>
+#endif
 #include <format>
 #include <iosfwd>
+#include <string>
+#if defined(__clang__)
+#include <variant>
+#endif
 
 namespace uin {
 
@@ -15,7 +21,11 @@ class Note {
   public:
     /// @throws std::invalid_argument si la valeur est hors de [noteMin, noteMax]
     explicit Note(double valeur);
+#if defined(__clang__)
+    [[nodiscard]] static std::variant<Note, std::string> essayer(double valeur);
+#else
     [[nodiscard]] static std::expected<Note, std::string> essayer(double valeur);
+#endif
 
     /// @throws std::invalid_argument si le barème ou la note obtenue sont invalides
     [[nodiscard]] static Note depuisBareme(double valeur, double bareme);

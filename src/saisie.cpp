@@ -32,7 +32,11 @@ std::optional<int> versEntier(std::string_view texte)
     return valeur;
 }
 
+#if defined(__clang__)
+std::variant<double, std::string> versReel(std::string_view texte)
+#else
 std::expected<double, std::string> versReel(std::string_view texte)
+#endif
 {
     std::string copie{texte};
     std::ranges::replace(copie, ',', '.');
@@ -40,7 +44,11 @@ std::expected<double, std::string> versReel(std::string_view texte)
     double valeur{};
     char reste{};
     if (!(flux >> valeur) || (flux >> reste)) {
+#if defined(__clang__)
+        return std::string{std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte)};
+#else
         return std::unexpected(std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte));
+#endif
     }
     return valeur;
 }
@@ -78,12 +86,25 @@ int lireEntier(std::string_view invite, int min, int max)
 Note lireNote(std::string_view invite)
 {
     while (true) {
+#if defined(__clang__)
+        const std::variant<double, std::string> reel = versReel(lireLigne(invite));
+        if (std::holds_alternative<std::string>(reel)) {
+            std::cout << std::get<std::string>(reel) << '\n';
+            continue;
+        }
+        const std::variant<Note, std::string> note = Note::essayer(std::get<double>(reel));
+        if (std::holds_alternative<Note>(note)) {
+            return std::get<Note>(note);
+        }
+        std::cout << std::get<std::string>(note) << '\n';
+#else
         const std::expected<Note, std::string> note =
             versReel(lireLigne(invite)).and_then(Note::essayer);
         if (note) {
             return *note;
         }
         std::cout << note.error() << '\n';
+#endif
     }
 }
 

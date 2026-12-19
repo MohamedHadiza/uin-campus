@@ -1,7 +1,7 @@
-#include <format>
 #pragma once
 
 #include <array>
+#include <format>
 #include <string_view>
 
 namespace uin {

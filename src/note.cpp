@@ -1,8 +1,13 @@
 #include "uincampus/note.hpp"
 
+#if !defined(__clang__)
 #include <expected>
+#endif
 #include <format>
 #include <stdexcept>
+#if defined(__clang__)
+#include <variant>
+#endif
 
 namespace uin {
 
@@ -51,12 +56,20 @@ Note operator""_note(unsigned long long valeur)
 
 namespace uin {
 
+#if defined(__clang__)
+std::variant<Note, std::string> Note::essayer(double valeur)
+#else
 std::expected<Note, std::string> Note::essayer(double valeur)
+#endif
 {
     try {
         return Note{valeur};
     } catch (const std::exception& e) {
+#if defined(__clang__)
+        return std::string{e.what()};
+#else
         return std::unexpected(std::string{e.what()});
+#endif
     }
 }
 

@@ -33,4 +33,17 @@ static_assert(std::is_nothrow_copy_constructible_v<ConflitDonnees>);
 static_assert(std::is_nothrow_copy_constructible_v<CapaciteAtteinte>);
 static_assert(std::is_nothrow_copy_constructible_v<SaisieInterrompue>);
 
+class FormatInvalide final : public ErreurUIN {
+  public:
+    using ErreurUIN::ErreurUIN;
+};
+
+class ErreurFichier final : public ErreurUIN {
+  public:
+    using ErreurUIN::ErreurUIN;
+};
+
+static_assert(std::is_nothrow_copy_constructible_v<FormatInvalide>);
+static_assert(std::is_nothrow_copy_constructible_v<ErreurFichier>);
+
 } // namespace uin

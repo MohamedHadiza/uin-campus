@@ -18,3 +18,5 @@
 #include "uincampus/semestre.hpp"
 #include "uincampus/ue.hpp"
 #include "uincampus/version.hpp"
+
+#include "uincampus/persistence.hpp"
