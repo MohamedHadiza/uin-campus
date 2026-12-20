@@ -1,5 +1,6 @@
 #include "uincampus/uincampus.hpp"
 
+#include <algorithm>
 #include <cstdlib>
 #include <format>
 #include <iostream>
@@ -16,10 +17,35 @@ namespace {
     const int choix =
         uin::lireEntier("  Mode d'évaluation (1 = Examen seul, 2 = CC + Examen) : ", 1, 2);
     if (choix == 2) {
-        const double poidsCC = uin::lireNote("  Note/poids CC (0.0 à 20.0) : ").valeur() / 20.0;
-        return std::make_shared<const uin::ControleContinuEtExamen>(poidsCC);
+        while (true) {
+            const double noteCC =
+                uin::lireNote("  Poids CC (strictement entre 0 et 20) : ").valeur();
+            if (noteCC > 0.0 && noteCC < 20.0) {
+                return std::make_shared<const uin::ControleContinuEtExamen>(noteCC / 20.0);
+            }
+            std::println(
+                "Le poids du contrôle continu doit être strictement compris entre 0 et 20.");
+        }
     }
     return std::make_shared<const uin::ExamenSeul>();
+}
+
+[[nodiscard]] uin::Matricule saisirMatricule(const std::vector<uin::Etudiant>& etudiants)
+{
+    while (true) {
+        try {
+            uin::Matricule matricule{uin::lireTexteNonVide("  Matricule (ex. UIN-2026-001) : ")};
+            if (std::ranges::any_of(etudiants, [&matricule](const uin::Etudiant& etudiant) {
+                    return etudiant.matricule() == matricule.texte();
+                })) {
+                std::println("Le matricule {} est déjà inscrit.", matricule);
+                continue;
+            }
+            return matricule;
+        } catch (const std::invalid_argument& e) {
+            std::println("{}", e.what());
+        }
+    }
 }
 
 [[nodiscard]] uin::UE saisirUE(int numero)
@@ -96,12 +122,11 @@ int executerApplication()
 
     for (int i{1}; i <= nbEtudiants; ++i) {
         std::println("\nÉtudiant {}", i);
-        std::string matriculeStr = uin::lireTexteNonVide("  Matricule (ex. UIN-2026-001) : ");
+        uin::Matricule matricule = saisirMatricule(etudiants);
         std::string nom = uin::lireTexteNonVide("  Nom : ");
         std::string prenom = uin::lireTexteNonVide("  Prénom : ");
 
-        uin::Etudiant etudiant{uin::Matricule{std::move(matriculeStr)}, std::move(nom),
-                               std::move(prenom)};
+        uin::Etudiant etudiant{std::move(matricule), std::move(nom), std::move(prenom)};
 
         for (const auto& ue : semestre.ues()) {
             etudiant.enregistrerResultat(ue, saisirNoteFinale(*ue));
